@@ -1,5 +1,5 @@
 /* Hallmark · editorial · ink on paper · Hairline mail cabinet */
-/* Critique: let the nine doors carry the interaction and keep the address example legible. */
+/* Critique: let the nine drawers carry the interaction and keep the address example legible. */
 @font-face {
   font-family: "DM Sans";
   src: url("./assets/dm-sans.woff2") format("woff2");
@@ -21,7 +21,6 @@
   --draft-line: #72968d42;
   --plate-type: #d6e0c3;
   --plate-muted: #b5c8b8;
-  --open-door: #2a4141;
   --panel-shadow: #192a282b;
   --action-hover: #324742;
   --focus: #45654f;
@@ -223,36 +222,30 @@ h1 {
   aspect-ratio: 1.35;
 }
 
-.locker-door,
-.locker-interior {
+.drawer-art {
   pointer-events: none;
 }
 
-.locker-door {
-  transform-box: view-box;
-  transform-origin: var(--locker-hinge-x) 0;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .locker-door {
-    transition: transform 360ms cubic-bezier(.22, .8, .3, 1);
-  }
-}
-
-[data-locker].is-open > .locker-door {
-  transform: var(--locker-swing);
-}
-
-[data-locker].is-open > .locker-interior {
-  opacity: 1;
-}
-
-[data-locker].is-open .locker-front-envelope {
+.drawer-depth {
+  transform: scaleX(0);
+  transform-origin: 0 0;
   opacity: 0;
 }
 
-[data-locker].is-open .locker-door-panel {
-  fill: var(--open-door);
+@media (prefers-reduced-motion: no-preference) {
+  .drawer-front,
+  .drawer-depth {
+    transition: transform 340ms cubic-bezier(.22, .8, .3, 1), opacity 160ms ease-out;
+  }
+}
+
+.is-open .drawer-depth {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+.is-open .drawer-front {
+  transform: var(--drawer-pull);
 }
 
 .locker-hit {

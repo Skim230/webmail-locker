@@ -49,14 +49,17 @@ function enableLockerDemo(demo) {
   }
 
   for (const locker of lockers) {
+    const drawer = demo.querySelector(`[data-drawer="${locker.dataset.locker}"]`);
+    if (!drawer) continue;
+
     let hovered = false;
     let activated = false;
 
-    function updateDoor() {
+    function updateDrawer() {
       const open = hovered || activated;
-      if (locker.classList.contains("is-open") === open) return;
+      if (drawer.classList.contains("is-open") === open) return;
 
-      locker.classList.toggle("is-open", open);
+      drawer.classList.toggle("is-open", open);
       locker.setAttribute("aria-pressed", String(open));
       if (open) scrambleAddress();
     }
@@ -67,42 +70,42 @@ function enableLockerDemo(demo) {
         return;
       }
       activated = !activated;
-      updateDoor();
+      updateDrawer();
     }
 
     locker.setAttribute("role", "button");
     locker.setAttribute("tabindex", "0");
-    locker.setAttribute("aria-label", `Locker ${locker.dataset.locker}`);
+    locker.setAttribute("aria-label", `Drawer ${locker.dataset.locker}`);
     locker.setAttribute("aria-pressed", "false");
 
     locker.addEventListener("pointerenter", (event) => {
       if (event.pointerType === "touch") return;
       hovered = true;
-      updateDoor();
+      updateDrawer();
     });
 
     locker.addEventListener("pointerleave", (event) => {
       if (event.pointerType === "touch") return;
       hovered = false;
-      updateDoor();
+      updateDrawer();
     });
 
     locker.addEventListener("focus", () => {
       if (!locker.matches(":focus-visible")) return;
       activated = true;
-      updateDoor();
+      updateDrawer();
     });
 
     locker.addEventListener("blur", () => {
       activated = false;
-      updateDoor();
+      updateDrawer();
     });
 
     locker.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {
         hovered = false;
         activated = false;
-        updateDoor();
+        updateDrawer();
         return;
       }
       if (event.key !== "Enter" && event.key !== " ") return;
