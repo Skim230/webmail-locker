@@ -1,0 +1,395 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url("./assets/dm-sans.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f3f0e6;
+  --ink: #202d2e;
+  --muted: #515955;
+  --line: #cecec1;
+  --plate: #203235;
+  --plate-rule: #526c65;
+  --draft-line: #526c6533;
+  --plate-type: #d6e0c3;
+  --plate-muted: #b5c8b8;
+  --action-hover: #324742;
+  --focus: #45654f;
+  --body: "DM Sans", system-ui, sans-serif;
+  --display: Georgia, serif;
+  --mono: ui-monospace, "Courier New", monospace;
+  --width: 1100px;
+  --gutter: clamp(20px, 7vw, 92px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 16px/1.65 var(--body);
+}
+
+h1,
+h2,
+p,
+figure {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.wrap {
+  width: min(var(--width), calc(100% - 2 * var(--gutter)));
+  margin-inline: auto;
+}
+
+.masthead,
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.masthead {
+  min-height: 72px;
+  border-bottom: 1px solid var(--line);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -.035em;
+  text-decoration: none;
+}
+
+.wordmark img {
+  display: block;
+  flex: none;
+}
+
+.masthead nav a {
+  display: block;
+  padding-block: 10px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.masthead nav a:hover,
+.wordmark:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(26px, 5.5vw, 76px);
+  padding-block: 52px 44px;
+}
+
+h1,
+h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: -.045em;
+}
+
+h1 {
+  font-size: clamp(42px, 5vw, 72px);
+  line-height: .99;
+  text-wrap: balance;
+}
+
+.hero-copy p {
+  max-width: 34ch;
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: clamp(16px, 1.45vw, 20px);
+  line-height: 1.65;
+}
+
+.action {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+  padding: 9px 18px;
+  border: 1px solid var(--plate);
+  background: var(--plate);
+  color: var(--paper);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.action:visited {
+  color: var(--paper);
+}
+
+.action:hover {
+  background: var(--action-hover);
+}
+
+.action:active {
+  background: var(--paper);
+  color: var(--plate);
+}
+
+.action svg {
+  flex: none;
+}
+
+.locker-plate {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 18px 20px 14px;
+  border: 1px solid var(--plate);
+  background: var(--plate);
+}
+
+.locker-art {
+  position: relative;
+}
+
+.locker-art::before {
+  position: absolute;
+  inset: 14% 0 5%;
+  background:
+    repeating-linear-gradient(152deg, var(--draft-line) 0 1px, transparent 1px 16px),
+    repeating-linear-gradient(28deg, var(--draft-line) 0 1px, transparent 1px 16px);
+  mask-image: radial-gradient(ellipse, black 26%, transparent 71%);
+  pointer-events: none;
+  content: "";
+}
+
+.locker-art img {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.18;
+  object-fit: contain;
+}
+
+.locker-plate figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding-top: 11px;
+  border-top: 1px solid var(--plate-rule);
+  color: var(--plate-type);
+  font: 600 clamp(10px, 1.05vw, 13px)/1.35 var(--mono);
+}
+
+.locker-plate figcaption span + span {
+  color: var(--plate-muted);
+  font-weight: 400;
+}
+
+.reading-section {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: clamp(24px, 5.5vw, 76px);
+  padding-block: 38px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 20px;
+}
+
+h2 {
+  font-size: clamp(30px, 3.35vw, 49px);
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.reading-copy {
+  color: var(--muted);
+}
+
+.reading-copy strong {
+  color: var(--ink);
+}
+
+.reading-copy p + p {
+  margin-top: 12px;
+}
+
+details {
+  border-bottom: 1px solid var(--line);
+}
+
+details:first-child {
+  border-top: 1px solid var(--line);
+}
+
+summary {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  cursor: pointer;
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::marker {
+  content: "";
+}
+
+summary::after {
+  flex: none;
+  min-width: 16px;
+  color: var(--focus);
+  content: "+";
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1;
+  text-align: center;
+}
+
+details[open] summary::after {
+  content: "−";
+}
+
+summary:hover {
+  color: var(--focus);
+}
+
+details p {
+  max-width: 53ch;
+  padding: 0 20px 16px 0;
+  color: var(--muted);
+}
+
+.footer {
+  padding-block: 20px 24px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.footer .wordmark {
+  color: var(--ink);
+  font-size: 15px;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --gutter: clamp(14px, 4.6vw, 28px);
+  }
+
+  .masthead {
+    min-height: 60px;
+  }
+
+  .wordmark {
+    font-size: 16px;
+  }
+
+  .wordmark img {
+    width: 25px;
+    height: 25px;
+  }
+
+  .masthead nav a {
+    font-size: 12px;
+  }
+
+  .hero,
+  .reading-section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero {
+    gap: 26px;
+    padding-block: 38px 26px;
+  }
+
+  h1 {
+    max-width: 15ch;
+    font-size: clamp(36px, 7.6vw, 61px);
+    line-height: 1.04;
+    text-wrap: wrap;
+  }
+
+  .hero-copy p {
+    margin-top: 18px;
+  }
+
+  .action {
+    margin-top: 20px;
+  }
+
+  .locker-plate {
+    padding: 12px 12px 13px;
+  }
+
+  .reading-section {
+    gap: 16px;
+    padding-block: 26px;
+  }
+
+  h2 {
+    font-size: clamp(25px, 5.6vw, 38px);
+    text-wrap: wrap;
+  }
+
+  .reading-copy,
+  .question-list {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .masthead {
+    min-height: 58px;
+  }
+
+  .hero-copy p {
+    font-size: 14px;
+  }
+
+  .action {
+    min-height: 42px;
+    font-size: 12px;
+  }
+
+  .footer > span {
+    font-size: 11px;
+    text-align: right;
+  }
+}
