@@ -1,3 +1,5 @@
+/* Hallmark · editorial · ink on paper · Hairline locker behind a fluted glass pane */
+/* Critique: concentrate the effects in the cabinet and keep the correspondence guidance quiet. */
 @font-face {
   font-family: "DM Sans";
   src: url("./assets/dm-sans.woff2") format("woff2");
@@ -8,20 +10,33 @@
 
 :root {
   --paper: #f3f0e6;
+  --paper-veil: #f3f0e6ad;
+  --paper-grain: url("./assets/paper-grain.webp");
   --ink: #202d2e;
   --muted: #515955;
   --line: #cecec1;
   --plate: #203235;
+  --plate-shadow: #182829;
   --plate-rule: #526c65;
-  --draft-line: #526c6533;
+  --plate-button-rule: #7d978d;
+  --draft-line: #72968d42;
   --plate-type: #d6e0c3;
   --plate-muted: #b5c8b8;
+  --panel-shadow: #192a282b;
+  --glass-edge: #c9e6db6e;
+  --glass-rim: #c9e6db28;
+  --glass-light: #cceee547;
+  --glass-midtone: #accfc515;
+  --glass-shade: #081c215c;
+  --glass-clear: #13383600;
+  --glass-shadow: #0c181b62;
+  --glass-wash: #a0caba36;
   --action-hover: #324742;
   --focus: #45654f;
   --body: "DM Sans", system-ui, sans-serif;
   --display: Georgia, serif;
   --mono: ui-monospace, "Courier New", monospace;
-  --width: 1100px;
+  --width: 1160px;
   --gutter: clamp(20px, 7vw, 92px);
 }
 
@@ -30,8 +45,14 @@
 }
 
 html {
-  background: var(--paper);
+  background-color: var(--paper);
+  background-image: linear-gradient(var(--paper-veil), var(--paper-veil)), var(--paper-grain);
   color-scheme: light;
+}
+
+html,
+body {
+  overflow-x: clip;
 }
 
 body {
@@ -49,6 +70,16 @@ figure {
 
 a {
   color: inherit;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 :focus-visible {
@@ -91,7 +122,7 @@ a {
 
 .masthead nav a {
   display: block;
-  padding-block: 10px;
+  padding-block: 12px;
   color: var(--muted);
   font-size: 14px;
   font-weight: 600;
@@ -106,14 +137,16 @@ a {
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, .98fr) minmax(0, 1.02fr);
   align-items: center;
-  gap: clamp(26px, 5.5vw, 76px);
-  padding-block: 52px 44px;
+  gap: clamp(24px, 5.5vw, 76px);
+  padding-block: 56px 52px;
 }
 
 h1,
 h2 {
+  min-width: 0;
+  overflow-wrap: break-word;
   font-family: var(--display);
   font-weight: 400;
   letter-spacing: -.045em;
@@ -126,7 +159,7 @@ h1 {
 }
 
 .hero-copy p {
-  max-width: 34ch;
+  max-width: 35ch;
   margin-top: 24px;
   color: var(--muted);
   font-size: clamp(16px, 1.45vw, 20px);
@@ -139,7 +172,7 @@ h1 {
   align-items: center;
   gap: 16px;
   margin-top: 24px;
-  padding: 9px 18px;
+  padding: 8px 16px;
   border: 1px solid var(--plate);
   background: var(--plate);
   color: var(--paper);
@@ -166,25 +199,27 @@ h1 {
 }
 
 .locker-plate {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 18px 20px 14px;
+  min-width: 0;
   border: 1px solid var(--plate);
   background: var(--plate);
+  box-shadow: 0 12px 24px -18px var(--panel-shadow);
 }
 
 .locker-art {
   position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: 16px 24px;
+  background: radial-gradient(ellipse at 38% 28%, var(--plate), var(--plate-shadow));
 }
 
 .locker-art::before {
   position: absolute;
-  inset: 14% 0 5%;
+  inset: 8% 0 4%;
   background:
     repeating-linear-gradient(152deg, var(--draft-line) 0 1px, transparent 1px 16px),
     repeating-linear-gradient(28deg, var(--draft-line) 0 1px, transparent 1px 16px);
-  mask-image: radial-gradient(ellipse, black 26%, transparent 71%);
+  mask-image: radial-gradient(ellipse, var(--plate) 26%, var(--glass-clear) 71%);
   pointer-events: none;
   content: "";
 }
@@ -192,25 +227,105 @@ h1 {
 .locker-art img {
   position: relative;
   display: block;
-  width: 100%;
-  aspect-ratio: 1.18;
+  width: 80%;
+  aspect-ratio: 1.08;
+  margin-inline-start: 3%;
   object-fit: contain;
+}
+
+.glass-pane {
+  --rib-width: 16px;
+  position: absolute;
+  inset-block: 16px;
+  inset-inline-end: 8%;
+  width: 46%;
+  border: 1px solid var(--glass-edge);
+  border-radius: 2px;
+  background:
+    linear-gradient(156deg, var(--glass-wash), var(--glass-clear) 58%),
+    repeating-linear-gradient(
+      90deg,
+      var(--glass-shade) 0,
+      var(--glass-rim) 1px,
+      var(--glass-light) 3px,
+      var(--glass-midtone) 7px,
+      var(--glass-clear) 10px,
+      var(--glass-shade) var(--rib-width)
+    );
+  -webkit-backdrop-filter: blur(2px) brightness(1.1);
+  backdrop-filter: blur(2px) brightness(1.1);
+  box-shadow: -8px 4px 20px var(--glass-shadow), inset 0 1px var(--glass-edge);
+  pointer-events: none;
+  transition: transform 460ms cubic-bezier(.25, .8, .25, 1), opacity 460ms ease;
+}
+
+[data-visibility-demo][data-revealed] .glass-pane {
+  transform: translateX(67%);
+  opacity: .62;
 }
 
 .locker-plate figcaption {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 4px 12px;
-  padding-top: 11px;
+  gap: 8px 12px;
+  padding: 16px 20px;
   border-top: 1px solid var(--plate-rule);
   color: var(--plate-type);
-  font: 600 clamp(10px, 1.05vw, 13px)/1.35 var(--mono);
 }
 
-.locker-plate figcaption span + span {
+.address-sample {
+  min-width: 0;
+}
+
+.address-caption {
+  display: block;
   color: var(--plate-muted);
-  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.address-text {
+  font: 500 clamp(12px, 1.1vw, 15px)/1.55 var(--mono);
+  overflow-wrap: anywhere;
+}
+
+.address-toggle:not([hidden]) {
+  display: inline-flex;
+  min-width: 90px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--plate-button-rule);
+  border-radius: 2px;
+  background: var(--plate);
+  color: var(--plate-type);
+  font: 600 13px/1.3 var(--body);
+  cursor: pointer;
+}
+
+.address-toggle:hover {
+  border-color: var(--plate-muted);
+  background: var(--action-hover);
+}
+
+.address-toggle:active {
+  background: var(--plate-shadow);
+}
+
+.address-toggle:focus-visible {
+  outline-color: var(--plate-type);
+}
+
+.eye-slash {
+  visibility: hidden;
+}
+
+[data-visibility-demo][data-revealed] .eye-slash {
+  visibility: visible;
 }
 
 .reading-section {
@@ -218,7 +333,7 @@ h1 {
   grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
   align-items: start;
   gap: clamp(24px, 5.5vw, 76px);
-  padding-block: 38px;
+  padding-block: 40px;
   border-top: 1px solid var(--line);
   scroll-margin-top: 20px;
 }
@@ -255,7 +370,7 @@ summary {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding-block: 13px;
+  padding-block: 12px;
   font-weight: 700;
   line-height: 1.4;
   cursor: pointer;
@@ -335,8 +450,8 @@ details p {
   }
 
   .hero {
-    gap: 26px;
-    padding-block: 38px 26px;
+    gap: 24px;
+    padding-block: 36px 28px;
   }
 
   h1 {
@@ -347,20 +462,29 @@ details p {
   }
 
   .hero-copy p {
-    margin-top: 18px;
+    margin-top: 20px;
   }
 
   .action {
     margin-top: 20px;
   }
 
-  .locker-plate {
-    padding: 12px 12px 13px;
+  .locker-art {
+    padding: 12px 16px;
+  }
+
+  .glass-pane {
+    --rib-width: 13px;
+    inset-block: 10px;
+  }
+
+  .locker-plate figcaption {
+    padding: 12px;
   }
 
   .reading-section {
     gap: 16px;
-    padding-block: 26px;
+    padding-block: 28px;
   }
 
   h2 {
@@ -371,6 +495,19 @@ details p {
   .reading-copy,
   .question-list {
     font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-pane {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .glass-pane,
+  .locker-art::before {
+    display: none;
   }
 }
 
