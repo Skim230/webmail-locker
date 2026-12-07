@@ -1,65 +1,44 @@
-function enableVisibilityDemo(demo) {
-  const button = demo.querySelector("[data-demo-toggle]");
-  const action = demo.querySelector("[data-demo-action]");
+function enableLockerDemo(demo) {
   const address = demo.querySelector(".address-text");
-  const text = demo.querySelector("[data-demo-text]");
-  const status = demo.querySelector("[data-demo-status]");
+  const localPart = address?.querySelector("[data-demo-text]");
+  const spokenAddress = demo.querySelector("[data-demo-accessible]");
+  const lockers = demo.querySelectorAll("[data-locker]");
 
-  if (!button || !action || !address || !text || !status) return;
+  if (!localPart || !spokenAddress || lockers.length === 0) return;
 
-  const sampleAddress = address.textContent.trim();
-  const localPart = text.textContent;
-  const mask = "•".repeat(localPart.length);
-  const alphabet = "abcdefghijklmnopqrstuvwxyz0123456789•";
-  const animationDuration = 420;
-  const frameDuration = 46;
+  const original = localPart.textContent;
+  const alphabet = "abcdefghijklmnopqrstuvwxyz0123456789";
+  const duration = 360;
+  const frameDuration = 42;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let revealRequested = false;
   let frameId = null;
 
-  function settle(target) {
-    frameId = null;
-    text.textContent = target;
-
-    const message = revealRequested
-      ? sampleAddress
-      : "Sample address hidden.";
-    if (status.textContent.trim() !== message) status.textContent = message;
-  }
-
-  address.setAttribute("aria-hidden", "true");
-  text.textContent = mask;
-  demo.removeAttribute("data-revealed");
-  button.addEventListener("click", () => {
-    revealRequested = !revealRequested;
-    demo.toggleAttribute("data-revealed", revealRequested);
-    action.textContent = revealRequested ? "Hide" : "Reveal";
+  function scrambleAddress() {
     if (frameId !== null) window.cancelAnimationFrame(frameId);
-
-    const target = revealRequested ? localPart : mask;
     if (reducedMotion.matches) {
-      settle(target);
+      frameId = null;
+      localPart.textContent = original;
       return;
     }
 
-    const startedAt = performance.now();
+    const start = performance.now();
     let previousFrame = -1;
 
     function animate(now) {
-      const elapsed = Math.max(0, now - startedAt);
-      if (elapsed >= animationDuration || reducedMotion.matches) {
-        settle(target);
+      const elapsed = Math.max(0, now - start);
+      if (elapsed >= duration || reducedMotion.matches) {
+        frameId = null;
+        localPart.textContent = original;
         return;
       }
 
       const frame = Math.floor(elapsed / frameDuration);
       if (frame !== previousFrame) {
-        const resolvedLength = Math.floor(frame * frameDuration * target.length / animationDuration);
-        const resolved = target.slice(0, resolvedLength);
-        const scrambled = target.slice(resolvedLength).replace(/./g, () => {
+        const settledLength = Math.floor(frame * frameDuration * original.length / duration);
+        const scrambled = original.slice(settledLength).replace(/./g, () => {
           return alphabet[Math.floor(Math.random() * alphabet.length)];
         });
-        text.textContent = resolved + scrambled;
+        localPart.textContent = original.slice(0, settledLength) + scrambled;
         previousFrame = frame;
       }
 
@@ -67,9 +46,77 @@ function enableVisibilityDemo(demo) {
     }
 
     frameId = window.requestAnimationFrame(animate);
-  });
-  button.hidden = false;
+  }
+
+  for (const locker of lockers) {
+    let hovered = false;
+    let activated = false;
+
+    function updateDoor() {
+      const open = hovered || activated;
+      if (locker.classList.contains("is-open") === open) return;
+
+      locker.classList.toggle("is-open", open);
+      locker.setAttribute("aria-pressed", String(open));
+      if (open) scrambleAddress();
+    }
+
+    function activate() {
+      if (hovered) {
+        scrambleAddress();
+        return;
+      }
+      activated = !activated;
+      updateDoor();
+    }
+
+    locker.setAttribute("role", "button");
+    locker.setAttribute("tabindex", "0");
+    locker.setAttribute("aria-label", `Locker ${locker.dataset.locker}`);
+    locker.setAttribute("aria-pressed", "false");
+
+    locker.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "touch") return;
+      hovered = true;
+      updateDoor();
+    });
+
+    locker.addEventListener("pointerleave", (event) => {
+      if (event.pointerType === "touch") return;
+      hovered = false;
+      updateDoor();
+    });
+
+    locker.addEventListener("focus", () => {
+      if (!locker.matches(":focus-visible")) return;
+      activated = true;
+      updateDoor();
+    });
+
+    locker.addEventListener("blur", () => {
+      activated = false;
+      updateDoor();
+    });
+
+    locker.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        hovered = false;
+        activated = false;
+        updateDoor();
+        return;
+      }
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      if (!event.repeat) activate();
+    });
+
+    locker.addEventListener("click", activate);
+  }
+
+  address.setAttribute("aria-hidden", "true");
+  spokenAddress.hidden = false;
+  demo.setAttribute("data-enhanced", "");
 }
 
-const visibilityDemo = document.querySelector("[data-visibility-demo]");
-if (visibilityDemo) enableVisibilityDemo(visibilityDemo);
+const lockerDemo = document.querySelector("[data-locker-demo]");
+if (lockerDemo) enableLockerDemo(lockerDemo);

@@ -1,5 +1,5 @@
-/* Hallmark · editorial · ink on paper · Hairline locker behind a fluted glass pane */
-/* Critique: concentrate the effects in the cabinet and keep the correspondence guidance quiet. */
+/* Hallmark · editorial · ink on paper · Hairline mail cabinet */
+/* Critique: let the nine doors carry the interaction and keep the address example legible. */
 @font-face {
   font-family: "DM Sans";
   src: url("./assets/dm-sans.woff2") format("woff2");
@@ -18,19 +18,11 @@
   --plate: #203235;
   --plate-shadow: #182829;
   --plate-rule: #526c65;
-  --plate-button-rule: #7d978d;
   --draft-line: #72968d42;
   --plate-type: #d6e0c3;
   --plate-muted: #b5c8b8;
+  --open-door: #2a4141;
   --panel-shadow: #192a282b;
-  --glass-edge: #c9e6db6e;
-  --glass-rim: #c9e6db28;
-  --glass-light: #cceee547;
-  --glass-midtone: #accfc515;
-  --glass-shade: #081c215c;
-  --glass-clear: #13383600;
-  --glass-shadow: #0c181b62;
-  --glass-wash: #a0caba36;
   --action-hover: #324742;
   --focus: #45654f;
   --body: "DM Sans", system-ui, sans-serif;
@@ -219,49 +211,66 @@ h1 {
   background:
     repeating-linear-gradient(152deg, var(--draft-line) 0 1px, transparent 1px 16px),
     repeating-linear-gradient(28deg, var(--draft-line) 0 1px, transparent 1px 16px);
-  mask-image: radial-gradient(ellipse, var(--plate) 26%, var(--glass-clear) 71%);
+  mask-image: radial-gradient(ellipse, var(--plate) 26%, transparent 71%);
   pointer-events: none;
   content: "";
 }
 
-.locker-art img {
+.locker-cabinet {
   position: relative;
   display: block;
-  width: 80%;
-  aspect-ratio: 1.08;
-  margin-inline-start: 3%;
-  object-fit: contain;
+  width: 100%;
+  aspect-ratio: 1.35;
 }
 
-.glass-pane {
-  --rib-width: 16px;
-  position: absolute;
-  inset-block: 16px;
-  inset-inline-end: 8%;
-  width: 46%;
-  border: 1px solid var(--glass-edge);
-  border-radius: 2px;
-  background:
-    linear-gradient(156deg, var(--glass-wash), var(--glass-clear) 58%),
-    repeating-linear-gradient(
-      90deg,
-      var(--glass-shade) 0,
-      var(--glass-rim) 1px,
-      var(--glass-light) 3px,
-      var(--glass-midtone) 7px,
-      var(--glass-clear) 10px,
-      var(--glass-shade) var(--rib-width)
-    );
-  -webkit-backdrop-filter: blur(2px) brightness(1.1);
-  backdrop-filter: blur(2px) brightness(1.1);
-  box-shadow: -8px 4px 20px var(--glass-shadow), inset 0 1px var(--glass-edge);
+.locker-door,
+.locker-interior {
   pointer-events: none;
-  transition: transform 460ms cubic-bezier(.25, .8, .25, 1), opacity 460ms ease;
 }
 
-[data-visibility-demo][data-revealed] .glass-pane {
-  transform: translateX(67%);
-  opacity: .62;
+.locker-door {
+  transform-box: view-box;
+  transform-origin: var(--locker-hinge-x) 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .locker-door {
+    transition: transform 360ms cubic-bezier(.22, .8, .3, 1);
+  }
+}
+
+[data-locker].is-open > .locker-door {
+  transform: var(--locker-swing);
+}
+
+[data-locker].is-open > .locker-interior {
+  opacity: 1;
+}
+
+[data-locker].is-open .locker-front-envelope {
+  opacity: 0;
+}
+
+[data-locker].is-open .locker-door-panel {
+  fill: var(--open-door);
+}
+
+.locker-hit {
+  pointer-events: all;
+  vector-effect: non-scaling-stroke;
+}
+
+[data-locker][role="button"] {
+  cursor: pointer;
+}
+
+[data-locker]:focus-visible {
+  outline: none;
+}
+
+[data-locker]:focus-visible > .locker-hit {
+  stroke: var(--plate-type);
+  stroke-width: 2;
 }
 
 .locker-plate figcaption {
@@ -291,41 +300,14 @@ h1 {
   overflow-wrap: anywhere;
 }
 
-.address-toggle:not([hidden]) {
-  display: inline-flex;
-  min-width: 90px;
-  min-height: 44px;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 8px;
-  padding: 8px 12px;
-  border: 1px solid var(--plate-button-rule);
-  border-radius: 2px;
-  background: var(--plate);
-  color: var(--plate-type);
-  font: 600 13px/1.3 var(--body);
-  cursor: pointer;
+.locker-hint {
+  display: none;
+  color: var(--plate-muted);
+  font-size: 13px;
 }
 
-.address-toggle:hover {
-  border-color: var(--plate-muted);
-  background: var(--action-hover);
-}
-
-.address-toggle:active {
-  background: var(--plate-shadow);
-}
-
-.address-toggle:focus-visible {
-  outline-color: var(--plate-type);
-}
-
-.eye-slash {
-  visibility: hidden;
-}
-
-[data-visibility-demo][data-revealed] .eye-slash {
-  visibility: visible;
+[data-locker-demo][data-enhanced] .locker-hint {
+  display: inline;
 }
 
 .reading-section {
@@ -473,11 +455,6 @@ details p {
     padding: 12px 16px;
   }
 
-  .glass-pane {
-    --rib-width: 13px;
-    inset-block: 10px;
-  }
-
   .locker-plate figcaption {
     padding: 12px;
   }
@@ -498,16 +475,13 @@ details p {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .glass-pane {
-    transition: none;
-  }
-}
-
 @media (forced-colors: active) {
-  .glass-pane,
   .locker-art::before {
     display: none;
+  }
+
+  [data-locker]:focus-visible > .locker-hit {
+    stroke: Highlight;
   }
 }
 
